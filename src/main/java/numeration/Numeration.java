@@ -17,30 +17,39 @@ public class Numeration {
     };
 
     private static final int DERNIER_MOT_SIMPLE = 16;
+    private static final int CENT = 100;
+    private static final int MILLE = 1000;
 
     public String enLettres(int nombre) {
-        if (nombre >= 1000) {
-            int milliers = nombre / 1000;
-            int reste = nombre % 1000;
-            String multiplicateur = enLettres(milliers);
-            if (multiplicateur.endsWith("cents")) {
-                multiplicateur = multiplicateur.substring(0, multiplicateur.length() - 1);
-            }
-            String mille = milliers == 1 ? "mille" : multiplicateur + " mille";
-            if (reste == 0) {
-                return mille;
-            }
-            return mille + " " + enLettres(reste);
+        return enLettres(nombre, true);
+    }
+
+    /**
+     * @param accord faux quand le nombre multiplie « mille » : « cent » reste alors invariable
+     *               (deux cent mille).
+     */
+    private String enLettres(int nombre, boolean accord) {
+        if (nombre >= MILLE) {
+            return multiple(nombre, MILLE, "mille", false);
         }
-        if (nombre >= 100) {
-            int centaine = nombre / 100;
-            int reste = nombre % 100;
-            String cent = centaine == 1 ? "cent" : UNITES[centaine] + " cent";
-            if (reste == 0) {
-                return centaine == 1 ? cent : cent + "s";
-            }
-            return cent + " " + enLettres(reste);
+        if (nombre >= CENT) {
+            return multiple(nombre, CENT, "cent", accord);
         }
+        return moinsDeCent(nombre);
+    }
+
+    /** Épelle « [multiplicateur] mot[s] [reste] », ex. trois cent vingt-et-un, deux mille. */
+    private String multiple(int nombre, int base, String mot, boolean pluriel) {
+        int multiplicateur = nombre / base;
+        int reste = nombre % base;
+        String tete = multiplicateur == 1 ? mot : enLettres(multiplicateur, false) + " " + mot;
+        if (reste == 0) {
+            return pluriel && multiplicateur > 1 ? tete + "s" : tete;
+        }
+        return tete + " " + enLettres(reste);
+    }
+
+    private String moinsDeCent(int nombre) {
         if (nombre <= DERNIER_MOT_SIMPLE) {
             return UNITES[nombre];
         }
