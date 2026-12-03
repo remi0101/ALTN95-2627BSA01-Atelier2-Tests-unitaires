@@ -24,4 +24,13 @@ class NumerationTest {
     void epelleLesNombresDeDixSeptADixNeuf(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "20, vingt", "30, trente", "40, quarante", "50, cinquante",
+            "60, soixante", "70, septante", "80, huitante", "90, nonante"
+    })
+    void epelleLesDizainesRondes(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
