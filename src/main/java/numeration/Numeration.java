@@ -22,6 +22,9 @@ public class Numeration {
         if (nombre < 20) {
             return "dix-" + UNITES[nombre - 10];
         }
-        return DIZAINES[nombre / 10];
+        if (nombre % 10 == 0) {
+            return DIZAINES[nombre / 10];
+        }
+        return DIZAINES[nombre / 10] + "-" + UNITES[nombre % 10];
     }
 }
