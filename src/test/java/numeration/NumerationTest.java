@@ -80,4 +80,16 @@ class NumerationTest {
     void epelleLesNombresDeMilleANeufMilleNeufCentNonanteNeuf(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "10000, dix mille", "21000, vingt-et-un mille", "80000, huitante mille",
+            "99999, nonante-neuf mille neuf cent nonante-neuf",
+            "100000, cent mille", "101000, cent un mille", "200000, deux cent mille",
+            "300001, trois cent mille un",
+            "999999, neuf cent nonante-neuf mille neuf cent nonante-neuf"
+    })
+    void epelleLesDizainesEtCentainesDeMilliers(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
