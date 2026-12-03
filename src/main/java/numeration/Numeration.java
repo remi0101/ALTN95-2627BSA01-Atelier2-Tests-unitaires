@@ -20,11 +20,13 @@ public class Numeration {
 
     public String enLettres(int nombre) {
         if (nombre >= 100) {
-            int reste = nombre - 100;
+            int centaine = nombre / 100;
+            int reste = nombre % 100;
+            String cent = centaine == 1 ? "cent" : UNITES[centaine] + " cent";
             if (reste == 0) {
-                return "cent";
+                return centaine == 1 ? cent : cent + "s";
             }
-            return "cent " + enLettres(reste);
+            return cent + " " + enLettres(reste);
         }
         if (nombre <= DERNIER_MOT_SIMPLE) {
             return UNITES[nombre];
