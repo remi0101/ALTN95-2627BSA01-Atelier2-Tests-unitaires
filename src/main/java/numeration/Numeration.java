@@ -19,6 +19,15 @@ public class Numeration {
     private static final int DERNIER_MOT_SIMPLE = 16;
 
     public String enLettres(int nombre) {
+        if (nombre >= 1000) {
+            int milliers = nombre / 1000;
+            int reste = nombre % 1000;
+            String mille = milliers == 1 ? "mille" : UNITES[milliers] + " mille";
+            if (reste == 0) {
+                return mille;
+            }
+            return mille + " " + enLettres(reste);
+        }
         if (nombre >= 100) {
             int centaine = nombre / 100;
             int reste = nombre % 100;
