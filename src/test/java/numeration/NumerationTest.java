@@ -51,4 +51,13 @@ class NumerationTest {
     void epelleLesDizainesEtUn(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "100, cent", "101, cent un", "110, cent dix", "117, cent dix-sept",
+            "121, cent vingt-et-un", "171, cent septante-et-un", "199, cent nonante-neuf"
+    })
+    void epelleLesNombresDeCentACentQuatreVingtDixNeuf(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
