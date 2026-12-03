@@ -11,6 +11,9 @@ public class Numeration {
     };
 
     public String enLettres(int nombre) {
-        return UNITES[nombre];
+        if (nombre < 17) {
+            return UNITES[nombre];
+        }
+        return "dix-" + UNITES[nombre - 10];
     }
 }
