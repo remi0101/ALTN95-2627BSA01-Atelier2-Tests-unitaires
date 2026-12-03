@@ -5,6 +5,7 @@ package numeration;
  */
 public class Numeration {
 
+    /** Mots simples : de zéro à seize, tout nombre a son propre mot. */
     private static final String[] UNITES = {
             "zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf",
             "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"
@@ -15,19 +16,22 @@ public class Numeration {
             "soixante", "septante", "huitante", "nonante"
     };
 
+    private static final int DERNIER_MOT_SIMPLE = 16;
+
     public String enLettres(int nombre) {
-        if (nombre < 17) {
+        if (nombre <= DERNIER_MOT_SIMPLE) {
             return UNITES[nombre];
         }
-        if (nombre < 20) {
-            return "dix-" + UNITES[nombre - 10];
+        String dizaine = DIZAINES[nombre / 10];
+        int unite = nombre % 10;
+        if (unite == 0) {
+            return dizaine;
         }
-        if (nombre % 10 == 0) {
-            return DIZAINES[nombre / 10];
-        }
-        if (nombre % 10 == 1) {
-            return DIZAINES[nombre / 10] + "-et-un";
-        }
-        return DIZAINES[nombre / 10] + "-" + UNITES[nombre % 10];
+        return dizaine + liaison(unite) + UNITES[unite];
+    }
+
+    /** « -et- » devant « un » (trente-et-un), simple trait d'union sinon. */
+    private static String liaison(int unite) {
+        return unite == 1 ? "-et-" : "-";
     }
 }
