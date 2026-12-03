@@ -19,6 +19,13 @@ public class Numeration {
     private static final int DERNIER_MOT_SIMPLE = 16;
 
     public String enLettres(int nombre) {
+        if (nombre >= 100) {
+            int reste = nombre - 100;
+            if (reste == 0) {
+                return "cent";
+            }
+            return "cent " + enLettres(reste);
+        }
         if (nombre <= DERNIER_MOT_SIMPLE) {
             return UNITES[nombre];
         }
