@@ -25,6 +25,9 @@ public class Numeration {
         if (nombre % 10 == 0) {
             return DIZAINES[nombre / 10];
         }
+        if (nombre % 10 == 1) {
+            return DIZAINES[nombre / 10] + "-et-un";
+        }
         return DIZAINES[nombre / 10] + "-" + UNITES[nombre % 10];
     }
 }
