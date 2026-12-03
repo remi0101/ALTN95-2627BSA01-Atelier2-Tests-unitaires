@@ -18,4 +18,10 @@ class NumerationTest {
     void epelleLesNombresDeZeroASeize(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({"17, dix-sept", "18, dix-huit", "19, dix-neuf"})
+    void epelleLesNombresDeDixSeptADixNeuf(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
