@@ -104,4 +104,16 @@ class NumerationTest {
 
         assertThat(soixanteDix.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "80, quatre-vingts", "81, quatre-vingt-un", "85, quatre-vingt-cinq",
+            "180, cent quatre-vingts", "280, deux cent quatre-vingts",
+            "80000, quatre-vingt mille"
+    })
+    void optionQuatreVingts(int nombre, String attendu) {
+        Numeration quatreVingts = new Numeration(Variante.QUATRE_VINGTS);
+
+        assertThat(quatreVingts.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
