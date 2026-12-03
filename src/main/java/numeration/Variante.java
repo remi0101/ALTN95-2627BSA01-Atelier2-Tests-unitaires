@@ -5,5 +5,7 @@ package numeration;
  */
 public enum Variante {
     /** « soixante-dix » au lieu de « septante ». */
-    SOIXANTE_DIX
+    SOIXANTE_DIX,
+    /** « quatre-vingts » au lieu de « huitante ». */
+    QUATRE_VINGTS
 }

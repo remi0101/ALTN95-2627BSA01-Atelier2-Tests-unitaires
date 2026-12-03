@@ -35,8 +35,8 @@ public class Numeration {
     }
 
     /**
-     * @param accord faux quand le nombre multiplie « mille » : « cent » reste alors invariable
-     *               (deux cent mille).
+     * @param accord faux quand le nombre multiplie « mille » : « cent » et « quatre-vingt »
+     *               restent alors invariables (deux cent mille, quatre-vingt mille).
      */
     private String enLettres(int nombre, boolean accord) {
         if (nombre >= MILLE) {
@@ -45,7 +45,7 @@ public class Numeration {
         if (nombre >= CENT) {
             return multiple(nombre, CENT, "cent", accord);
         }
-        return moinsDeCent(nombre);
+        return moinsDeCent(nombre, accord);
     }
 
     /** Épelle « [multiplicateur] mot[s] [reste] », ex. trois cent vingt-et-un, deux mille. */
@@ -59,12 +59,18 @@ public class Numeration {
         return tete + " " + enLettres(reste);
     }
 
-    private String moinsDeCent(int nombre) {
+    private String moinsDeCent(int nombre, boolean accord) {
         if (nombre <= DERNIER_MOT_SIMPLE) {
             return UNITES[nombre];
         }
         if (variantes.contains(Variante.SOIXANTE_DIX) && nombre >= 70 && nombre < 80) {
-            return "soixante" + (nombre == 71 ? "-et-" : "-") + moinsDeCent(nombre - 60);
+            return "soixante" + (nombre == 71 ? "-et-" : "-") + moinsDeCent(nombre - 60, true);
+        }
+        if (variantes.contains(Variante.QUATRE_VINGTS) && nombre >= 80 && nombre < 90) {
+            if (nombre == 80) {
+                return accord ? "quatre-vingts" : "quatre-vingt";
+            }
+            return "quatre-vingt-" + UNITES[nombre - 80];
         }
         String dizaine = DIZAINES[nombre / 10];
         int unite = nombre % 10;
