@@ -70,4 +70,14 @@ class NumerationTest {
     void epelleLesAutresCentainesAvecLePlurielDeCent(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "1000, mille", "1001, mille un", "1999, mille neuf cent nonante-neuf",
+            "2000, deux mille", "2021, deux mille vingt-et-un", "3200, trois mille deux cents",
+            "9999, neuf mille neuf cent nonante-neuf"
+    })
+    void epelleLesNombresDeMilleANeufMilleNeufCentNonanteNeuf(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
