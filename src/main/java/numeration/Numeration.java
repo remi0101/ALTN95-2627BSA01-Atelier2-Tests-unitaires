@@ -10,10 +10,18 @@ public class Numeration {
             "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize"
     };
 
+    private static final String[] DIZAINES = {
+            "", "dix", "vingt", "trente", "quarante", "cinquante",
+            "soixante", "septante", "huitante", "nonante"
+    };
+
     public String enLettres(int nombre) {
         if (nombre < 17) {
             return UNITES[nombre];
         }
-        return "dix-" + UNITES[nombre - 10];
+        if (nombre < 20) {
+            return "dix-" + UNITES[nombre - 10];
+        }
+        return DIZAINES[nombre / 10];
     }
 }
