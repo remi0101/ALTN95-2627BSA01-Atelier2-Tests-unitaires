@@ -22,7 +22,11 @@ public class Numeration {
         if (nombre >= 1000) {
             int milliers = nombre / 1000;
             int reste = nombre % 1000;
-            String mille = milliers == 1 ? "mille" : UNITES[milliers] + " mille";
+            String multiplicateur = enLettres(milliers);
+            if (multiplicateur.endsWith("cents")) {
+                multiplicateur = multiplicateur.substring(0, multiplicateur.length() - 1);
+            }
+            String mille = milliers == 1 ? "mille" : multiplicateur + " mille";
             if (reste == 0) {
                 return mille;
             }
