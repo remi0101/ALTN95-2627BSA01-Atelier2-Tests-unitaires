@@ -116,4 +116,27 @@ class NumerationTest {
 
         assertThat(quatreVingts.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "90, quatre-vingt-dix", "91, quatre-vingt-onze", "97, quatre-vingt-dix-sept",
+            "99, quatre-vingt-dix-neuf", "190, cent quatre-vingt-dix"
+    })
+    void optionQuatreVingtDix(int nombre, String attendu) {
+        Numeration quatreVingtDix = new Numeration(Variante.QUATRE_VINGT_DIX);
+
+        assertThat(quatreVingtDix.enLettres(nombre)).isEqualTo(attendu);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "71, soixante-et-onze", "80, quatre-vingts", "91, quatre-vingt-onze",
+            "1980, mille neuf cent quatre-vingts", "1997, mille neuf cent quatre-vingt-dix-sept"
+    })
+    void toutesLesOptionsDonnentLaFormulationDeFrance(int nombre, String attendu) {
+        Numeration france = new Numeration(
+                Variante.SOIXANTE_DIX, Variante.QUATRE_VINGTS, Variante.QUATRE_VINGT_DIX);
+
+        assertThat(france.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
