@@ -72,6 +72,9 @@ public class Numeration {
             }
             return "quatre-vingt-" + UNITES[nombre - 80];
         }
+        if (variantes.contains(Variante.QUATRE_VINGT_DIX) && nombre >= 90) {
+            return "quatre-vingt-" + moinsDeCent(nombre - 80, true);
+        }
         String dizaine = DIZAINES[nombre / 10];
         int unite = nombre % 10;
         if (unite == 0) {
