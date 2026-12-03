@@ -1,5 +1,9 @@
 package numeration;
 
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+
 /**
  * Épelle un nombre entier en toutes lettres, en français.
  */
@@ -19,6 +23,12 @@ public class Numeration {
     private static final int DERNIER_MOT_SIMPLE = 16;
     private static final int CENT = 100;
     private static final int MILLE = 1000;
+
+    private final Set<Variante> variantes = EnumSet.noneOf(Variante.class);
+
+    public Numeration(Variante... variantes) {
+        this.variantes.addAll(List.of(variantes));
+    }
 
     public String enLettres(int nombre) {
         return enLettres(nombre, true);
@@ -52,6 +62,9 @@ public class Numeration {
     private String moinsDeCent(int nombre) {
         if (nombre <= DERNIER_MOT_SIMPLE) {
             return UNITES[nombre];
+        }
+        if (variantes.contains(Variante.SOIXANTE_DIX) && nombre >= 70 && nombre < 80) {
+            return "soixante" + (nombre == 71 ? "-et-" : "-") + moinsDeCent(nombre - 60);
         }
         String dizaine = DIZAINES[nombre / 10];
         int unite = nombre % 10;
