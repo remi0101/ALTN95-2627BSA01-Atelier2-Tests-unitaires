@@ -42,4 +42,13 @@ class NumerationTest {
     void epelleLesDizainesComposees(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "21, vingt-et-un", "31, trente-et-un", "41, quarante-et-un", "51, cinquante-et-un",
+            "61, soixante-et-un", "71, septante-et-un", "81, huitante-et-un", "91, nonante-et-un"
+    })
+    void epelleLesDizainesEtUn(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
