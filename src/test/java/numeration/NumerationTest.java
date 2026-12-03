@@ -60,4 +60,14 @@ class NumerationTest {
     void epelleLesNombresDeCentACentQuatreVingtDixNeuf(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "200, deux cents", "300, trois cents", "900, neuf cents",
+            "201, deux cent un", "321, trois cent vingt-et-un", "580, cinq cent huitante",
+            "999, neuf cent nonante-neuf"
+    })
+    void epelleLesAutresCentainesAvecLePlurielDeCent(int nombre, String attendu) {
+        assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
