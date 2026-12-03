@@ -92,4 +92,16 @@ class NumerationTest {
     void epelleLesDizainesEtCentainesDeMilliers(int nombre, String attendu) {
         assertThat(numeration.enLettres(nombre)).isEqualTo(attendu);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "70, soixante-dix", "71, soixante-et-onze", "72, soixante-douze",
+            "77, soixante-dix-sept", "79, soixante-dix-neuf", "170, cent soixante-dix",
+            "71000, soixante-et-onze mille"
+    })
+    void optionSoixanteDix(int nombre, String attendu) {
+        Numeration soixanteDix = new Numeration(Variante.SOIXANTE_DIX);
+
+        assertThat(soixanteDix.enLettres(nombre)).isEqualTo(attendu);
+    }
 }
